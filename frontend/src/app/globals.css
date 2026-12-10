@@ -117,6 +117,46 @@ body {
   cursor: not-allowed;
 }
 
+.news-coverage {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.news-coverage a {
+  color: #0d6055;
+  text-underline-offset: 0.22em;
+}
+
+.period-panel {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.period-details {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e1ecea;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+.period-details p,
+.period-details ul {
+  margin: 0;
+}
+
+.period-details ul {
+  padding-inline-start: 1.2em;
+}
+
+.period-details a {
+  color: #0d6055;
+}
+
 .grid {
   display: grid;
   gap: 24px;
@@ -220,6 +260,23 @@ body {
   color: #3f4a4b;
 }
 
+.search-answer {
+  display: grid;
+  gap: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.search-citation {
+  color: #0d7265;
+  font-size: 0.85em;
+  margin-inline: 0.15em;
+}
+
+.search-suggestions {
+  min-width: 0;
+}
+
 .news-item {
   display: flex;
   justify-content: space-between;
@@ -269,13 +326,6 @@ body {
 .chart-skeleton {
   display: grid;
   gap: 12px;
-}
-
-.news-skeleton {
-  display: grid;
-  gap: 12px;
-  min-height: 220px;
-  align-content: start;
 }
 
 .skeleton-line {
