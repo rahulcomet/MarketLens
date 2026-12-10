@@ -4,27 +4,24 @@
 
 from typing import List
 
+from httpx import HTTPError
+
 from app.models import NewsArticle
 from app.services.llm import LlmClient
 
-async def curate_news(
-    ticker: str, articles: List[NewsArticle], limit: int
-) -> List[NewsArticle]:
-    """Rank and trim articles using the LLM client."""
-    llm = LlmClient()
-    ranked = await llm.rerank_and_filter(ticker, articles, limit=limit)
-    return ranked
+def curate_news(articles: List[NewsArticle], limit: int) -> List[NewsArticle]:
+    """Rank headlines locally without requiring Gemini credentials."""
+    return sorted(articles, key=lambda article: article.relevance_score, reverse=True)[:limit]
 
 async def summarize_news(ticker: str, articles: List[NewsArticle]) -> str:
-    """Summarize a set of curated articles."""
+    """Keep articles available when the optional summary cannot be generated."""
+    if not articles:
+        return f"No matching headlines found for {ticker.upper()}."
     try:
-        llm = LlmClient()
-        return await llm.summarize(ticker, articles)
-    except Exception:
-        # Fall back when the LLM is unavailable or misconfigured.
-        if not articles:
-            return f"No high-confidence news found for {ticker.upper()}."
-        return f"Top {ticker.upper()} headlines summarized."
+        summary = await LlmClient().summarize(ticker, articles)
+    except (ValueError, HTTPError):
+        summary = ""
+    return summary or "AI summary unavailable. The source headlines are listed below."
 
 
 def score_article_match(ticker: str, title: str, summary: str) -> float:
